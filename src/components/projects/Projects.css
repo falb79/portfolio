@@ -14,17 +14,17 @@
 
 .projects-heading {
   display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 50px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
 
-  margin-bottom: 55px;
+  margin-bottom: 40px;
 }
 
 .section-label {
   display: inline-block;
 
-  color: #464dd0;
+  color: #6a3fa0;
 
   font-size: 13px;
   font-weight: 700;
@@ -40,11 +40,11 @@
 }
 
 .projects-heading h2 span {
-  color: #464dd0;
+  color: #6a3fa0;
 }
 
 .projects-heading > p {
-  max-width: 380px;
+  max-width: 550px;
 
   color: #707080;
 
@@ -80,13 +80,13 @@
 }
 
 .filter-btn:hover {
-  border-color: #464dd0;
-  color: #464dd0;
+  border-color: #6a3fa0;
+  color: #6a3fa0;
 }
 
 .filter-btn.active {
-  background: #464dd0;
-  border-color: #464dd0;
+  background: #6a3fa0;
+  border-color: #6a3fa0;
 
   color: white;
 }
@@ -122,5 +122,73 @@
 
   .projects-heading h2 {
     font-size: 2.7rem;
+  }
+}
+
+/* View more */
+
+.projects-grid-collapsed > :nth-child(n + 5) {
+  display: none;
+}
+
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.projects-more-mobile-only {
+  display: none;
+}
+
+.projects-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+
+  border: 1px solid #6a3fa0;
+  border-radius: 30px;
+  background: #ffffff;
+
+  color: #6a3fa0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.projects-more-btn:hover {
+  background: #6a3fa0;
+  color: #ffffff;
+}
+
+@media (max-width: 800px) {
+  .projects-grid-collapsed > :nth-child(n + 3) {
+    display: none;
+  }
+
+  .projects-more-mobile-only {
+    display: flex;
+  }
+}
+
+/* Project count on filter buttons */
+.filter-count {
+  margin-inline-start: 7px;
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+/* Only the card that opens "Read more" grows, not its neighbour */
+.projects-grid {
+  align-items: start;
+}
+
+@media (min-width: 801px) {
+  /* keep cards in a row the same height while closed */
+  .projects-grid .project-description {
+    min-height: calc(1.7em * 2);
   }
 }

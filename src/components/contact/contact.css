@@ -17,7 +17,7 @@
 
 .contact-label {
   display: inline-block;
-  color: #464dd0;
+  color: #6a3fa0;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -34,7 +34,7 @@
 }
 
 .contact-heading span {
-  color: #464dd0;
+  color: #6a3fa0;
 }
 
 .contact-heading p {
@@ -69,8 +69,8 @@
 
 .contact-item:hover {
   transform: translateY(-4px);
-  border-color: #b8b5f2;
-  box-shadow: 0 10px 28px rgba(70, 77, 208, 0.09);
+  border-color: #d6cbe8;
+  box-shadow: 0 10px 28px rgba(106, 63, 160, 0.09);
 }
 
 .contact-icon {
@@ -81,12 +81,8 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: linear-gradient(
-    135deg,
-    rgba(70, 77, 208, 0.11),
-    rgba(152, 0, 240, 0.09)
-  );
-  color: #464dd0;
+  background: #f2edf9;
+  color: #6a3fa0;
 }
 
 .contact-icon svg {
@@ -122,7 +118,7 @@
 .contact-arrow {
   align-self: center;
   flex-shrink: 0;
-  color: #7772c9;
+  color: #6a3fa0;
   font-size: 20px;
   transition: transform 0.25s ease;
 }
@@ -163,4 +159,12 @@
   .contact-item:hover {
     transform: none;
   }
+}
+
+/* Graduate · city line (moved here from the hero) */
+.contact-heading p.contact-location {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #6a3fa0;
+  font-weight: 500;
 }

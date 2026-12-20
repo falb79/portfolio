@@ -1,30 +1,43 @@
 import React from "react";
 import "./contact.css";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 function Contact() {
+  const { t } = useLanguage();
+
   const contactInfo = [
     {
       icon: "mail",
-      title: "Email",
-      value: "Fatimalajaam@gmail.com",
-      href: "mailto:Fatimalajaam@gmail.com",
+      key: "email",
+      title: t.contact.email,
+      value: "fatimalajaam@gmail.com",
+      ltr: true,
+      href: "mailto:fatimalajaam@gmail.com",
     },
     {
       icon: "phone",
-      title: "Phone",
+      key: "phone",
+      title: t.contact.phone,
       value: "+966 54 241 9778",
+      ltr: true,
       href: "tel:+966542419778",
     },
     {
       icon: "linkedin",
+      key: "linkedin",
       title: "LinkedIn",
-      value: "Let's connect professionally",
+      value: "linkedin.com/in/fatima-lajam-229352218",
+      ltr: true,
+      external: true,
       href: "https://www.linkedin.com/in/fatima-lajam-229352218",
     },
     {
       icon: "github",
+      key: "github",
       title: "GitHub",
-      value: "Explore my projects",
+      value: "github.com/falb79",
+      ltr: true,
+      external: true,
       href: "https://github.com/falb79",
     },
   ];
@@ -33,30 +46,22 @@ function Contact() {
     <section className="contact-section" id="contact">
       <div className="contact-container">
         <div className="contact-heading">
-          <span className="contact-label">CONTACT</span>
-          <h2>Let's <span>Connect</span></h2>
+          <span className="contact-label">{t.contact.label}</span>
+          <h2>{t.contact.titleStart} <span>{t.contact.titleHighlight}</span></h2>
           <p>
-            Have a project in mind or an opportunity to discuss?
-            I'd be happy to hear from you.
+            {t.contact.intro}
           </p>
+          <p className="contact-location">{t.contact.location}</p>
         </div>
 
         <div className="contact-list">
           {contactInfo.map((item) => (
             <a
-              key={item.title}
+              key={item.key}
               href={item.href}
               className="contact-item"
-              target={
-                item.title === "LinkedIn" || item.title === "GitHub"
-                  ? "_blank"
-                  : undefined
-              }
-              rel={
-                item.title === "LinkedIn" || item.title === "GitHub"
-                  ? "noopener noreferrer"
-                  : undefined
-              }
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
             >
               <div className="contact-icon">
                 {item.icon === "mail" && (
@@ -87,11 +92,11 @@ function Contact() {
 
               <div className="contact-item-text">
                 <h3>{item.title}</h3>
-                <span>{item.value}</span>
+                <span dir={item.ltr ? "ltr" : undefined}>{item.value}</span>
               </div>
 
               <span className="contact-arrow" aria-hidden="true">
-                ↗
+                {t.contact.arrow}
               </span>
             </a>
           ))}

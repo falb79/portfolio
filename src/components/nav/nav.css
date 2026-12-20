@@ -21,22 +21,26 @@ section[id] {
 ========================= */
 
 
+/* Transparent bar that floats over the purple hero.
+   It is not sticky, so it never sits on top of the white sections. */
 .navbar {
   width: 100%;
   height: 70px;
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   z-index: 1000;
-  background-color: #464dd0;
+  background-color: transparent;
 }
 
 
 .nav-container {
   width: 100%;
-  max-width: 1260px;
   height: 100%;
 
   margin: 0 auto;
-  padding: 0 30px;
+  /* same edges as the sections below */
+  padding: 0 max(7%, calc(50% - 625px));
 
   display: flex;
   align-items: center;
@@ -163,7 +167,7 @@ section[id] {
 @media (max-width: 850px) {
 
   .nav-container {
-    padding: 0 22px;
+    padding: 0 20px;
   }
 
   .menu-toggle {
@@ -184,7 +188,7 @@ section[id] {
 
     padding: 10px 22px 18px;
 
-    background: #464dd0;
+    background: #211c2c;
 
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     box-shadow: 0 12px 20px rgba(25, 25, 80, 0.12);
@@ -261,5 +265,57 @@ section[id] {
   .nav-links a,
   .menu-toggle span {
     transition: none;
+  }
+}
+
+
+/* =========================
+   LANGUAGE TOGGLE
+========================= */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  order: 3;
+}
+
+.lang-toggle {
+  min-width: 42px;
+  height: 36px;
+  padding: 0 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  background: transparent;
+
+  color: #ffffff;
+  font-family: 'IBM Plex Sans Arabic', 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lang-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Links sit right next to the logo; the language button goes to the far end */
+.nav-links {
+  margin-left: 0;
+  margin-inline-start: 28px;
+}
+
+.nav-actions {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 850px) {
+  .nav-links,
+  [dir="rtl"] .nav-links {
+    margin: 0;
   }
 }

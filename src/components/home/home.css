@@ -1,17 +1,18 @@
-
 /* =========================
-   HERO SECTION
+   HERO SECTION (dark grey + animated logo)
+   Left: name and intro
+   Right: big logo that turns into < > and back
 ========================= */
 
 .hero {
-  min-height: 100vh;
-  background: linear-gradient(#464dd0 0%, #9800f0 77%);
+  /* smoky purple band in the upper part, fading to near-black at top and bottom */
+  background:
+    radial-gradient(ellipse 55% 45% at 42% 22%, rgba(88, 58, 110, 0.85) 0%, rgba(88, 58, 110, 0) 70%),
+    radial-gradient(ellipse 40% 50% at 98% 18%, rgba(112, 40, 122, 0.9) 0%, rgba(112, 40, 122, 0) 70%),
+    radial-gradient(ellipse 45% 40% at 0% 25%, rgba(62, 36, 92, 0.9) 0%, rgba(62, 36, 92, 0) 75%),
+    linear-gradient(180deg, #211c2c 0%, #3a2452 22%, #2c1f3d 48%, #211c2c 72%, #1c1a24 100%);
   color: #ffffff;
-
-  display: flex;
-  align-items: center;
-
-  padding: 90px 7% 70px;
+  padding: 0;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -22,60 +23,63 @@
   box-sizing: border-box;
 }
 
-.hero-container {
-  width: 100%;
-  max-width: 1250px;
-  margin: 0 auto;
-
+.hero-split {
+  /* same left/right edges as the other sections (7% padding, 1250px content) */
+  padding: 140px max(7%, calc(50% - 625px)) 80px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 70px);
   align-items: center;
-
-  gap: 60px;
+  min-height: 100vh;
 }
 
 
 /* =========================
-   LEFT SIDE - TEXT
+   TEXT
 ========================= */
 
-.hero-text {
-  max-width: 600px;
-}
-
 .hero-intro {
-  font-size: 18px;
-  margin: 0 0 12px;
-  color: #b9cce0;
+  font-size: 20px;
+  font-weight: 500;
+  color: #c4bfcc;
+  margin: 0 0 10px;
 }
 
 .hero h1 {
-  font-size: clamp(3.5rem, 6vw, 6rem);
+  font-size: clamp(3.4rem, 6vw, 6rem);
+  font-weight: 600;
   line-height: 0.95;
   letter-spacing: -3px;
-  margin: 0 0 25px;
+  color: #ffffff;
+  margin: 0 0 24px;
 }
 
 .hero h1 span {
   display: block;
-  color: #a9c8e8;
+  color: #c9c6cf;
+  font-weight: 500;
 }
 
 .hero h2 {
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+/* small, quiet line under the title */
+.hero-degree {
+  color: #a9a3b4;
+  font-size: 15px;
   margin: 0 0 22px;
 }
 
 .hero-description {
   max-width: 520px;
-
-  color: #c6d5e4;
-
-  font-size: 17px;
-  line-height: 1.8;
-
-  margin: 0 0 35px;
+  color: #d2ced8;
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 0 0 34px;
 }
 
 
@@ -85,351 +89,131 @@
 
 .hero-buttons {
   display: flex;
-  gap: 15px;
+  align-items: center;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
 .hero-btn {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
-
-  padding: 14px 22px;
+  padding: 14px 24px;
   border-radius: 8px;
-
   text-decoration: none;
-
   font-size: 15px;
   font-weight: 600;
-
-  transition:
-    transform 0.25s ease,
-    background-color 0.25s ease,
-    padding 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
 .primary-btn {
-  background: #ffffff;
-  color: #0d2a4a;
+  background: #6f42c1;
+  color: #ffffff;
 }
 
 .primary-btn:hover {
   transform: translateY(-3px);
-  padding-right: 27px;
-  color: #0d2a4a;
-}
-
-.secondary-btn {
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: #7e52d0;
   color: #ffffff;
 }
 
-.secondary-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  transform: translateY(-3px);
+.hero-icon {
+  color: #ffffff;
+  font-size: 24px;
+  display: inline-flex;
+  opacity: 0.9;
+}
+
+.hero-icon:hover {
+  color: #ffffff;
+  opacity: 0.7;
 }
 
 
 /* =========================
-   RIGHT SIDE - GLASS ORB
+   ANIMATED LOGO
 ========================= */
 
-.hero-visual {
-  width: 100%;
-  min-width: 0;
-  min-height: 520px;
+.hero-mark {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.visual-orb {
-  position: relative;
-  width: min(460px, 90%);
+  width: min(380px, 100%);
   aspect-ratio: 1;
-  flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  isolation: isolate;
-
-  /* Transparent glass base */
-  background:
-    radial-gradient(
-      circle at 30% 22%,
-      rgba(255, 255, 255, 0.20),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 70% 75%,
-      rgba(190, 190, 255, 0.16),
-      transparent 48%
-    ),
-    rgba(255, 255, 255, 0.035);
-
-  border: 1px solid rgba(255, 255, 255, 0.30);
-
-  box-shadow:
-    inset 8px 8px 30px rgba(255, 255, 255, 0.08),
-    inset -10px -12px 35px rgba(70, 77, 208, 0.10),
-    0 20px 65px rgba(40, 20, 100, 0.12);
+  justify-self: center;
 }
 
-/* Glass circles */
-
-.orb-shape {
+.hero-mark svg {
   position: absolute;
-  width: 72%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  will-change: transform;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-/* Upper circle */
-
-.orb-shape-one {
-  top: 4%;
-  right: -3%;
-
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255, 255, 255, 0.42),
-      rgba(225, 213, 255, 0.20) 28%,
-      rgba(168, 145, 255, 0.16) 55%,
-      rgba(255, 255, 255, 0.025) 78%
-    );
-
-  box-shadow:
-    inset 8px 8px 25px rgba(255, 255, 255, 0.15),
-    inset -8px -8px 25px rgba(152, 0, 240, 0.08);
-
-  animation: glass-float-one 14s ease-in-out infinite alternate;
+.hero-mark-ghost path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.13);
+  stroke-width: 0.35;
+  stroke-linejoin: miter;
 }
 
-/* Lower circle */
-
-.orb-shape-two {
-  bottom: 3%;
-  left: -4%;
-
-  background:
-    radial-gradient(
-      circle at 65% 35%,
-      rgba(255, 255, 255, 0.36),
-      rgba(194, 211, 255, 0.20) 30%,
-      rgba(125, 163, 255, 0.16) 58%,
-      rgba(255, 255, 255, 0.025) 80%
-    );
-
-  box-shadow:
-    inset 7px 7px 24px rgba(255, 255, 255, 0.13),
-    inset -8px -8px 25px rgba(70, 77, 208, 0.10);
-
-  animation: glass-float-two 17s ease-in-out infinite alternate;
+.hero-mark-f {
+  fill: rgba(255, 255, 255, 0.07);
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 0.45;
+  stroke-linejoin: miter;
 }
 
-/* Soft glass reflection in the center */
-
-.orb-shape-three {
-  width: 54%;
-  top: 24%;
-  left: 23%;
-
-  border-color: rgba(255, 255, 255, 0.13);
-
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255, 255, 255, 0.34),
-      rgba(235, 225, 255, 0.16) 40%,
-      rgba(180, 190, 255, 0.08) 65%,
-      transparent 82%
-    );
-
-  box-shadow:
-    inset 5px 5px 20px rgba(255, 255, 255, 0.10);
-
-  animation: glass-float-three 12s ease-in-out infinite alternate;
+.hero-mark-l {
+  fill: rgba(255, 255, 255, 0.1);
+  stroke: #9fa2a8;
+  stroke-width: 0.45;
+  stroke-linejoin: miter;
 }
 
 
 /* =========================
-   SOFT ANIMATIONS
-========================= */
-
-@keyframes glass-float-one {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-
-  to {
-    transform: translate(-5%, 4%) scale(1.035);
-  }
-}
-
-@keyframes glass-float-two {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-
-  to {
-    transform: translate(5%, -4%) scale(1.035);
-  }
-}
-
-@keyframes glass-float-three {
-  from {
-    transform: translate(-2%, 2%) scale(0.98);
-    opacity: 0.65;
-  }
-
-  to {
-    transform: translate(3%, -3%) scale(1.04);
-    opacity: 1;
-  }
-}
-
-
-/* =========================
-   RESPONSIVE
+   TABLET + MOBILE
 ========================= */
 
 @media (max-width: 900px) {
-  .hero-visual {
-    min-height: 380px;
-  }
-
-  .visual-orb {
-    width: min(350px, 78vw);
-  }
-}
-
-@media (max-width: 500px) {
-  .hero-visual {
-    min-height: 300px;
-  }
-
-  .visual-orb {
-    width: min(280px, 76vw);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orb-shape {
-    animation: none;
-    will-change: auto;
-  }
-}
-
-
-
-
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 900px) {
-  .hero {
-    padding: 80px 6% 45px;
-  }
-
-  .hero-container {
+  .hero-split {
     grid-template-columns: 1fr;
-    gap: 20px;
+    padding: 120px 20px 50px;
+    gap: 30px;
+    min-height: auto;
   }
 
-  .hero-text {
-    max-width: 700px;
-  }
-
-  .hero-visual {
-    min-height: 380px;
-  }
-
-  .visual-orb {
-    width: min(340px, 78vw);
-  }
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 500px) {
-  .hero {
-    min-height: 100vh;
-    padding: 45px 20px 30px;
-  }
-
-  .hero-container {
-    gap: 10px;
-  }
-
-  .hero-intro {
-    font-size: 16px;
+  .hero-mark {
+    width: min(200px, 52vw);
+    order: -1;
+    justify-self: start;
+    margin: 6px 0 4px;
   }
 
   .hero h1 {
-    font-size: 3.5rem;
     letter-spacing: -2px;
-    margin-bottom: 20px;
   }
 
   .hero h2 {
-    font-size: 21px;
-    margin-bottom: 16px;
+    font-size: 20px;
+  }
+
+  .hero-degree {
+    font-size: 14px;
   }
 
   .hero-description {
     font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 25px;
-  }
-
-  .hero-btn {
-    padding: 12px 18px;
-    font-size: 14px;
-  }
-
-  .hero-visual {
-    min-height: 300px;
-  }
-
-  .visual-orb {
-    width: min(280px, 76vw);
+    line-height: 1.75;
   }
 }
 
-
-/* =========================
-   SMALL MOBILE
-========================= */
-
 @media (max-width: 360px) {
-  .hero {
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
   .hero h1 {
     font-size: 2.9rem;
   }
 
   .hero h2 {
     font-size: 19px;
-  }
-
-  .hero-visual {
-    min-height: 260px;
-  }
-
-  .visual-orb {
-    width: min(240px, 76vw);
   }
 }
 
@@ -439,11 +223,6 @@
 ========================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .orb-shape {
-    animation: none;
-    will-change: auto;
-  }
-
   .hero-btn {
     transition: none;
   }

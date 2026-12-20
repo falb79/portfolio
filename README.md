@@ -1,16 +1,28 @@
-# React + Vite
+# Fatima Lajam · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal portfolio website: **[fatimalajam.com](https://fatimalajam.com/)**
 
-Currently, two official plugins are available:
+I'm a Computer Science graduate from Jeddah, working in software development and IT support. The site shows my projects, skills, internship experience and volunteering, in English and Arabic.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Bilingual (English / Arabic) with full right-to-left layout and a one-click language switch
+- Animated logo in the hero, built with SVG and JavaScript (no video)
+- Project filters by category, with expandable project details
+- Responsive design for desktop, tablet and mobile
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+- React + Vite
+- Plain CSS (no UI framework)
+- react-icons
+- Deployed on GitHub Pages with a custom domain
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+All site text (both languages) lives in `src/i18n/content.js`.

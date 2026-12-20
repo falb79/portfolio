@@ -1,7 +1,10 @@
 import "./footer.css";
 import logo from "../../assets/logo.svg";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -14,8 +17,8 @@ function Footer() {
           />
 
           <div>
-            <h3>Fatima Lajam</h3>
-            <p>Building practical digital solutions</p>
+            <h3>{t.footer.name}</h3>
+            <p>{t.footer.tagline}</p>
           </div>
         </div>
 
@@ -36,16 +39,16 @@ function Footer() {
             GitHub
           </a>
 
-          <a href="mailto:Fatimalajaam@gmail.com">
-            Email
+          <a href="mailto:fatimalajaam@gmail.com">
+            {t.footer.email}
           </a>
         </div>
 
       </div>
 
       <div className="footer-bottom">
-        <span>© 2026</span>
-        <span>Built with React</span>
+        <span>© {new Date().getFullYear()}</span>
+        <span>{t.footer.built}</span>
       </div>
     </footer>
   );

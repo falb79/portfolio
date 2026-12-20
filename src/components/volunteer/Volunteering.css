@@ -1,4 +1,5 @@
 .volunteering-section {
+  overflow-x: clip;
   background: #ffffff;
   padding: 120px 7%;
   color: #17172b;
@@ -15,293 +16,444 @@
 ========================= */
 
 .volunteering-heading {
-  margin-bottom: 70px;
+  margin-bottom: 50px;
 }
 
 .section-label {
   display: inline-block;
-
-  color: #464dd0;
-
+  color: #6a3fa0;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
-
   margin-bottom: 12px;
 }
 
 .volunteering-heading h2 {
   margin: 0 0 20px;
-
   font-size: clamp(2.5rem, 5vw, 4rem);
-
   line-height: 1;
-
   letter-spacing: -2px;
 }
 
 .volunteering-heading h2 span {
-  color: #464dd0;
+  color: #6a3fa0;
 }
 
 .volunteering-heading p {
-  max-width: 520px;
-
+  max-width: 550px;
   margin: 0;
-
   color: #707080;
-
   font-size: 16px;
   line-height: 1.7;
 }
 
 
+/* Heading row: text + arrows */
+
+.volunteering-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.volunteer-arrows {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.volunteer-arrow {
+  width: 46px;
+  height: 46px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  background: #ffffff;
+  border: 1px solid #e3dcee;
+  border-radius: 50%;
+
+  color: #4a2a73;
+  cursor: pointer;
+
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.volunteer-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.volunteer-arrow-prev svg {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .volunteer-arrow svg {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .volunteer-arrow-prev svg {
+  transform: none;
+}
+
+.volunteer-arrow:hover:not(:disabled) {
+  background: #6a3fa0;
+  border-color: #6a3fa0;
+  color: #ffffff;
+}
+
+.volunteer-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.volunteer-arrow:focus-visible,
+.volunteer-dots button:focus-visible,
+.volunteer-track:focus-visible {
+  outline: 2px solid #6a3fa0;
+  outline-offset: 3px;
+}
+
+
 /* =========================
-   TIMELINE WRAPPER
+   HORIZONTAL TRACK + CARD
 ========================= */
 
-.volunteering-timeline-wrapper {
-  width: 100%;
+.volunteer-track {
+  --gap: 24px;
+
+  display: flex;
+  gap: var(--gap);
 
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
 
-  padding: 15px 5px 30px;
+  /* the row runs to the screen edges, but cards still line up
+     with the heading; also leaves room for the hover lift and shadow */
+  --bleed: calc(50vw - 50%);
+  padding: 10px var(--bleed) 34px;
+  margin: -10px calc(-1 * var(--bleed)) -34px;
 
-  scrollbar-width: thin;
-  scrollbar-color: #d8d8e5 transparent;
+  scrollbar-width: none;
 }
 
-.volunteering-timeline-wrapper::-webkit-scrollbar {
-  height: 5px;
+.volunteer-track::-webkit-scrollbar {
+  display: none;
 }
 
-.volunteering-timeline-wrapper::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.volunteering-timeline-wrapper::-webkit-scrollbar-thumb {
-  background: #d8d8e5;
-
-  border-radius: 20px;
+.volunteer-track > .volunteer-card {
+  /* desktop: two cards and a peek of the next one */
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 2.35);
+  scroll-snap-align: start;
 }
 
 
-/* =========================
-   TIMELINE
-========================= */
+/* Dots */
 
-.volunteering-timeline {
+.volunteer-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.volunteer-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+
+  background: #d9d1e6;
+  border: none;
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.volunteer-dots button:hover {
+  background: #b8a6d3;
+}
+
+.volunteer-dots button.is-active {
+  width: 26px;
+  background: #6a3fa0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .volunteer-track {
+    scroll-behavior: auto;
+  }
+}
+
+
+.volunteer-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
 
-  display: grid;
+  padding: 34px 36px 30px;
 
-  grid-template-columns: repeat(4, 1fr);
+  background: #ffffff;
+  border: 1px solid #e7e7ee;
+  border-radius: 24px;
 
-  gap: 45px;
-
-  min-width: 1050px;
-
-  padding-top: 5px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-
-/* Horizontal line */
-
-.timeline-line {
+.volunteer-card::before {
+  content: "";
   position: absolute;
+  top: 34px;
+  left: 0;
 
-  top: 78px;
-
-  left: 55px;
-  right: 55px;
-
-  height: 1px;
-
-  background: #dedee8;
-
-  z-index: 0;
-}
-
-
-/* =========================
-   VOLUNTEER ITEM
-========================= */
-
-.volunteer-item {
-  position: relative;
-
-  z-index: 1;
-
-  text-align: center;
-}
-
-
-/* =========================
-   LOGO
-========================= */
-
-.volunteer-logo {
-  width: 58px;
+  width: 3px;
   height: 58px;
 
-  margin: 0 auto 20px;
+  background: #6a3fa0;
+  border-radius: 0 3px 3px 0;
+}
+
+.volunteer-card:hover {
+  transform: translateY(-4px);
+  border-color: #ddd1ee;
+  box-shadow: 0 20px 50px rgba(106, 63, 160, 0.08);
+}
+
+
+/* Top row */
+
+.volunteer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.volunteer-logo {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
+  padding: 6px;
+
   background: #ffffff;
-
-  border: 0.3px solid #e4e4ec;
-
-  border-radius: 50%;
-
-  box-shadow: 0 5px 18px rgba(30, 30, 70, 0.06);
-
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  border: 1px solid #eeeef3;
+  border-radius: 12px;
 }
 
 .volunteer-logo img {
   width: 100%;
   height: 100%;
-
   object-fit: contain;
-
-  border-radius: 50%;
+  border-radius: 8px;
 }
 
-.volunteer-item:hover .volunteer-logo {
-  transform: translateY(-3px);
-
-  border-color: #464dd0;
-
-  box-shadow:
-    0 8px 25px rgba(70, 77, 208, 0.12);
+.volunteer-initials {
+  color: #6a3fa0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
-
-/* =========================
-   DOT
-========================= */
-
-.volunteer-dot {
-  position: relative;
-
-  width: 11px;
-  height: 11px;
-
-  margin: 0 auto 24px;
-
-  background: #ffffff;
-
-  border: 2px solid #464dd0;
-
-  border-radius: 50%;
-
-  box-shadow: 0 0 0 5px #f0efff;
-}
-
-
-/* =========================
-   CONTENT
-========================= */
-
-.volunteer-content {
-  padding: 0 5px;
+.volunteer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
 }
 
 .volunteer-period {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
 
-  margin-bottom: 9px;
-
-  color: #9999a6;
-
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.volunteer-content h3 {
-  margin: 0 0 6px;
-
-  color: #17172b;
-
-  font-size: 17px;
-  font-weight: 700;
-
-  line-height: 1.3;
-}
-
-.volunteer-content h4 {
-  margin: 0 0 14px;
-
-  color: #464dd0;
-
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.volunteer-content p {
-  max-width: 240px;
-
-  margin: 0 auto;
-
-  color: #707080;
+  background: #f2edf9;
+  color: #6a3fa0;
+  border-radius: 20px;
 
   font-size: 12px;
+  font-weight: 700;
+}
 
+.volunteer-tag {
+  padding: 6px 11px;
+
+  border: 1px solid #dfe3ec;
+  border-radius: 20px;
+
+  color: #707080;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+
+/* Titles */
+
+.volunteer-card h3 {
+  margin: 0 0 6px;
+  color: #17172b;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.volunteer-card h4 {
+  margin: 0 0 20px;
+  color: #6a3fa0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+/* Points */
+
+.volunteer-points {
+  margin: 0 0 24px;
+  padding-left: 18px;
+  color: #5f5f70;
+  font-size: 14px;
   line-height: 1.7;
 }
 
+.volunteer-points li {
+  list-style: disc;
+}
 
-/* =========================
-   PREVIOUS ROLE
-========================= */
+.volunteer-points li + li {
+  margin-top: 6px;
+}
 
-.previous-role {
-  display: block;
+.volunteer-points li::marker {
+  color: #6a3fa0;
+}
 
-  max-width: 230px;
 
-  margin: 12px auto 0;
+/* Skills */
 
-  color: #9999a6;
+.volunteer-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 
-  font-size: 10px;
+  margin-top: auto;
+  padding-top: 20px;
 
-  line-height: 1.6;
+  border-top: 1px solid #eeeef3;
+}
+
+.volunteer-skills span {
+  padding: 7px 12px;
+
+  background: #f8f8fb;
+  border: 1px solid #ededf2;
+  border-radius: 10px;
+
+  color: #4a4a5c;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* Link */
+
+.volunteer-link {
+  align-self: flex-start;
+  margin-top: 18px;
+
+  color: #6a3fa0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.volunteer-link:hover {
+  text-decoration: underline;
 }
 
 
 /* =========================
-   MOBILE
+   TABLET + MOBILE
 ========================= */
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
+  .volunteer-track > .volunteer-card {
+    /* tablet: one card and half of the next */
+    flex-basis: calc((100% - var(--gap)) / 1.5);
+  }
+}
 
+@media (max-width: 700px) {
   .volunteering-section {
     padding: 85px 20px;
   }
 
   .volunteering-heading {
-    margin-bottom: 50px;
+    margin-bottom: 36px;
   }
 
   .volunteering-heading h2 {
     font-size: 2.7rem;
   }
 
-  .volunteering-timeline {
-    min-width: 900px;
-
-    gap: 35px;
+  .volunteer-arrows {
+    display: none;
   }
 
-  .volunteer-content h3 {
-    font-size: 16px;
+  .volunteer-track {
+    --gap: 14px;
   }
 
+  .volunteer-track > .volunteer-card {
+    /* mobile: one card, the next one peeks in */
+    flex-basis: 86%;
+  }
+
+  .volunteer-dots {
+    margin-top: 24px;
+  }
+
+  .volunteer-card {
+    padding: 26px 22px 22px;
+    border-radius: 20px;
+  }
+
+  .volunteer-card::before {
+    top: 26px;
+  }
+
+  .volunteer-card-top {
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .volunteer-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .volunteer-card h3 {
+    font-size: 20px;
+  }
+
+  .volunteer-points {
+    font-size: 13.5px;
+  }
 }

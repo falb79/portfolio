@@ -1,0 +1,65 @@
+/* =========================
+   ARABIC (RTL) VERSION
+   Applied when <html dir="rtl" lang="ar">
+========================= */
+
+html[lang="ar"] body,
+html[lang="ar"] button,
+html[lang="ar"] input,
+html[lang="ar"] textarea {
+  font-family: 'IBM Plex Sans Arabic', 'Poppins', sans-serif;
+}
+
+/* Arabic letters must not be squeezed or spaced out */
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] .section-label,
+html[lang="ar"] .contact-label,
+html[lang="ar"] .experience-label,
+html[lang="ar"] .volunteer-tag {
+  letter-spacing: 0;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2 {
+  line-height: 1.25;
+}
+
+html[lang="ar"] p,
+html[lang="ar"] li {
+  line-height: 1.9;
+}
+
+/* Bullet lists */
+[dir="rtl"] .volunteer-points,
+[dir="rtl"] .experience-points,
+[dir="rtl"] .details-group ul {
+  padding-left: 0;
+  padding-right: 18px;
+  text-align: right;
+}
+
+/* Volunteer cards: blue accent bar moves to the right edge */
+[dir="rtl"] .volunteer-card::before {
+  left: auto;
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Keep emails and phone numbers left-to-right */
+[dir="rtl"] [dir="ltr"] {
+  unicode-bidi: isolate;
+  text-align: right;
+}
+
+/* Project "what I did" list */
+[dir="rtl"] .project-details ul {
+  padding-left: 0;
+  padding-right: 18px;
+}
+
+html[lang="ar"] .project-cover span {
+  letter-spacing: 0;
+}

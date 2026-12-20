@@ -1,10 +1,11 @@
-import { useState } from "react";
 import "./Experience.css";
 
 import aquatLogo from "../../assets/Aquat-logo.png";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 function Experience() {
-  const [showDetails, setShowDetails] = useState(false);
+  const { t } = useLanguage();
+  const e = t.experience;
 
   return (
     <section className="experience-section" id="experience">
@@ -12,27 +13,21 @@ function Experience() {
 
         {/* Section Heading */}
         <div className="experience-heading">
-          <span className="section-label">EXPERIENCE</span>
+          <span className="section-label">{e.label}</span>
 
           <h2>
-            Where I've <span>worked</span>
+            {e.titleStart} <span>{e.titleHighlight}</span>
           </h2>
 
           <p>
-            Practical experience gained through hands-on training
-            in a real IT environment.
+            {e.intro}
           </p>
         </div>
 
 
         {/* Experience Card */}
-        <div
-          className={`experience-card ${
-            showDetails ? "experience-card-expanded" : ""
-          }`}
-        >
+        <div className="experience-card">
 
-          {/* Left Side */}
           <div className="experience-main">
 
             <div className="experience-top">
@@ -44,97 +39,30 @@ function Experience() {
               </div>
 
               <div className="experience-date">
-                2 Months
+                {e.period}
               </div>
             </div>
 
-            <h3>IT Training</h3>
+            <h3>{e.role}</h3>
 
-            <h4>Aquat Food Industries</h4>
+            <h4>{e.company}</h4>
 
-            <p className="experience-description">
-              Gained hands-on experience supporting IT operations
-              in a real industrial environment, working with
-              enterprise systems, user support, and business
-              technologies.
-            </p>
+            <ul className="experience-points">
+              {e.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
 
-            {/* Details */}
-            {showDetails && (
-              <div className="experience-details">
+            <div className="experience-skills">
+              <span className="experience-label">
+                {e.skillsLabel}
+              </span>
 
-                <div className="details-group">
-                  <h5>What I worked with</h5>
-
-                  <ul>
-                    <li>
-                      Windows and domain environments
-                    </li>
-
-                    <li>
-                      Microsoft 365 and Azure AD
-                    </li>
-
-                    <li>
-                      VPN and MFA configuration
-                    </li>
-
-                    <li>
-                      SAP and SharePoint
-                    </li>
-
-                    <li>
-                      Power BI device dashboard
-                    </li>
-
-                    <li>
-                      Internal IT ticketing systems
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="details-group">
-                  <h5>Environment</h5>
-
-                  <p>
-                    Worked alongside the IT team in an
-                    industrial environment, gaining practical
-                    exposure to enterprise technologies,
-                    technical support, and day-to-day IT operations.
-                  </p>
-                </div>
-
+              <div className="experience-tags">
+                {e.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
               </div>
-            )}
-
-            <button
-              className="experience-link"
-              onClick={() => setShowDetails(!showDetails)}
-            >
-              {showDetails ? "View Less ↑" : "View Details →"}
-            </button>
-
-          </div>
-
-
-          {/* Right Side */}
-          <div className="experience-skills">
-
-            <span className="experience-label">
-              EXPERIENCE WITH
-            </span>
-
-            <div className="experience-tags">
-
-              <span>Microsoft 365</span>
-              <span>Azure AD</span>
-              <span>Windows</span>
-              <span>SAP</span>
-              <span>Power BI</span>
-              <span>SharePoint</span>
-              <span>VPN & MFA</span>
-              <span>IT Support</span>
-
             </div>
 
           </div>

@@ -5,6 +5,7 @@ import Nav from './components/nav/Nav'
 import Projects from './components/projects/Projects'
 import Experience from './components/experience/Experience'
 import Volunteering from "./components/volunteer/Volunteering";
+import Skills from './components/skills/Skills'
 function App() {
 
   return (
@@ -12,6 +13,7 @@ function App() {
       <Nav />
       <Home />
       <Projects />
+      <Skills />
       <Experience />
       <Volunteering />
       <Contact />

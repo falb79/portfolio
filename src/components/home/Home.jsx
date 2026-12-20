@@ -1,42 +1,40 @@
-
-import React from 'react'
 import './home.css'
-import CV from '../../assets/cv.pdf'
+import { FaLinkedin, FaGithub } from 'react-icons/fa'
+import { useLanguage } from '../../i18n/LanguageContext'
+import LogoMorph from './LogoMorph'
 
 function Home() {
+  const { t } = useLanguage()
+
   return (
     <section className="hero" id="home">
-      <div className="hero-container">
+      <div className="hero-split">
 
         <div className="hero-text">
-          <p className="hero-intro">Hi, I'm</p>
+          <p className="hero-intro">{t.hero.intro}</p>
 
           <h1>
-            Fatima <span>Lajam</span>
+            {t.hero.firstName} <span>{t.hero.lastName}</span>
           </h1>
 
-          <h2>Computer Science Graduate</h2>
+          <h2>{t.hero.title}</h2>
+
+          <p className="hero-degree">{t.hero.degree}</p>
 
           <p className="hero-description">
-            I build practical digital solutions with a focus on
-            clean design, functionality, and meaningful user experiences.
+            {t.hero.description}
           </p>
 
           <div className="hero-buttons">
             <a href="#contact" className="hero-btn primary-btn">
-              Contact Me
-              <span>➤</span>
+              {t.hero.contactButton}
             </a>
+            <a href="https://www.linkedin.com/in/fatima-lajam-229352218" className="hero-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+            <a href="https://github.com/falb79" className="hero-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
           </div>
         </div>
 
-        <div className="hero-visual" aria-hidden="true">
-          <div className="visual-orb">
-            <div className="orb-shape orb-shape-one"></div>
-            <div className="orb-shape orb-shape-two"></div>
-            <div className="orb-shape orb-shape-three"></div>
-          </div>
-        </div>
+        <LogoMorph />
 
       </div>
     </section>
