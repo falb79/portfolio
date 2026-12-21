@@ -29,7 +29,7 @@ export const content = {
       title: "Software Developer & IT Support",
       degree: "Computer Science graduate, University of Jeddah",
       description:
-        "I turn ideas into real, working solutions.",
+        "A Computer Science graduate from the University of Jeddah, working in software development and IT support. I turn ideas into real, working solutions.",
       contactButton: "Contact Me",
       stats: [
         { number: "10+", label: "Projects across web, desktop, mobile and AI" },
@@ -352,7 +352,7 @@ export const content = {
       title: "مطوّرة برمجيات ودعم تقني",
       degree: "خرّيجة علوم حاسب من جامعة جدة",
       description:
-        "أصنع من الفكرة حلاً يُرى أثره.",
+        "خرّيجة علوم حاسب من جامعة جدة، أعمل في تطوير البرمجيات والدعم التقني، وأصنع من الفكرة حلاً يُرى أثره.",
       contactButton: "تواصل معي",
       stats: [
         { number: "10+", label: "مشاريع في الويب وسطح المكتب والجوال والذكاء الاصطناعي" },

@@ -130,6 +130,7 @@ function shape(A, B, [r, m], off) {
 }
 
 function LogoMorph() {
+  const boxRef = useRef(null)
   const fRef = useRef(null)
   const lRef = useRef(null)
   const g1Ref = useRef(null)
@@ -159,8 +160,58 @@ function LogoMorph() {
     return () => cancelAnimationFrame(frame)
   }, [])
 
+  // Mouse: the logo tilts a little toward the cursor (3D feel),
+  // and its outlines light up as the cursor gets close. Desktop only.
+  useEffect(() => {
+    const box = boxRef.current
+    if (!box) return undefined
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!finePointer || reduce) return undefined
+
+    const MAX_TILT = 14 // degrees
+    let rx = 0, ry = 0, near = 0
+    let trx = 0, tTry = 0, tNear = 0
+    let frame = null
+
+    const tick = () => {
+      rx += (trx - rx) * 0.08
+      ry += (tTry - ry) * 0.08
+      near += (tNear - near) * 0.1
+      box.style.setProperty('--rx', `${rx.toFixed(2)}deg`)
+      box.style.setProperty('--ry', `${ry.toFixed(2)}deg`)
+      box.style.setProperty('--near', near.toFixed(3))
+      const busy = Math.abs(trx - rx) + Math.abs(tTry - ry) + Math.abs(tNear - near) > 0.01
+      frame = busy ? requestAnimationFrame(tick) : null
+    }
+    const wake = () => { if (!frame) frame = requestAnimationFrame(tick) }
+
+    const move = (e) => {
+      const r = box.getBoundingClientRect()
+      const cx = r.left + r.width / 2
+      const cy = r.top + r.height / 2
+      const dx = (e.clientX - cx) / (window.innerWidth / 2)
+      const dy = (e.clientY - cy) / (window.innerHeight / 2)
+      tTry = Math.max(-1, Math.min(1, dx)) * MAX_TILT
+      trx = -Math.max(-1, Math.min(1, dy)) * MAX_TILT
+      // 1 when the cursor is on the logo, fading to 0 about half a logo away
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy)
+      tNear = Math.max(0, Math.min(1, 1 - (dist - r.width * 0.35) / (r.width * 0.6)))
+      wake()
+    }
+    const leave = () => { trx = 0; tTry = 0; tNear = 0; wake() }
+
+    window.addEventListener('pointermove', move)
+    document.documentElement.addEventListener('pointerleave', leave)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      document.documentElement.removeEventListener('pointerleave', leave)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
-    <div className="hero-mark" aria-hidden="true">
+    <div className="hero-mark" ref={boxRef} aria-hidden="true">
       <svg viewBox="-10 -10 120 120">
         <g className="hero-mark-ghost">
           <path ref={g1Ref} />

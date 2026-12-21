@@ -17,10 +17,6 @@ function Home() {
             {t.hero.firstName} <span>{t.hero.lastName}</span>
           </h1>
 
-          <h2>{t.hero.title}</h2>
-
-          <p className="hero-degree">{t.hero.degree}</p>
-
           <p className="hero-description">
             {t.hero.description}
           </p>
@@ -29,8 +25,10 @@ function Home() {
             <a href="#contact" className="hero-btn primary-btn">
               {t.hero.contactButton}
             </a>
-            <a href="https://www.linkedin.com/in/fatima-lajam-229352218" className="hero-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
-            <a href="https://github.com/falb79" className="hero-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
+            <span className="hero-icons">
+              <a href="https://www.linkedin.com/in/fatima-lajam-229352218" className="hero-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+              <a href="https://github.com/falb79" className="hero-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
+            </span>
           </div>
         </div>
 

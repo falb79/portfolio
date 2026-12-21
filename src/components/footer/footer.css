@@ -1,10 +1,5 @@
 .footer {
-  /* same smoky purple as the hero, mirrored: glow sits low, top stays dark */
-  background:
-    radial-gradient(ellipse 50% 90% at 8% 100%, rgba(62, 36, 92, 0.85) 0%, rgba(62, 36, 92, 0) 70%),
-    radial-gradient(ellipse 45% 85% at 96% 95%, rgba(112, 40, 122, 0.6) 0%, rgba(112, 40, 122, 0) 70%),
-    radial-gradient(ellipse 55% 70% at 52% 120%, rgba(88, 58, 110, 0.7) 0%, rgba(88, 58, 110, 0) 70%),
-    linear-gradient(180deg, #1c1a24 0%, #211c2c 45%, #2c1f3d 100%);
+  background: #1d1530;
   color: #ffffff;
 
   padding: 55px 7% 25px;

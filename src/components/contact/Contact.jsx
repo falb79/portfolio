@@ -51,7 +51,6 @@ function Contact() {
           <p>
             {t.contact.intro}
           </p>
-          <p className="contact-location">{t.contact.location}</p>
         </div>
 
         <div className="contact-list">

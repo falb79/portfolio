@@ -1,6 +1,6 @@
 .projects-section {
   background: #ffffff;
-  padding: 120px 7%;
+  padding: 70px 7% 120px;
   color: #17172b;
 }
 
@@ -117,7 +117,7 @@
 
 @media (max-width: 500px) {
   .projects-section {
-    padding: 80px 20px;
+    padding: 50px 20px 80px;
   }
 
   .projects-heading h2 {
