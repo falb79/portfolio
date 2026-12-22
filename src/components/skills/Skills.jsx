@@ -71,7 +71,7 @@ function Skills() {
           <h2>
             {t.skills.titleStart} <span>{t.skills.titleHighlight}</span>
           </h2>
-          <p>{t.skills.intro}</p>
+          {/* intro line removed on purpose; text kept in content.js (skills.intro) */}
         </div>
         <div className="skills-panel">
           {groups.map((g) => (

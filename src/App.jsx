@@ -6,12 +6,14 @@ import Projects from './components/projects/Projects'
 import Experience from './components/experience/Experience'
 import Volunteering from "./components/volunteer/Volunteering";
 import Skills from './components/skills/Skills'
+import About from './components/about/About'
 function App() {
 
   return (
     <>
       <Nav />
       <Home />
+      <About />
       <Projects />
       <Skills />
       <Experience />

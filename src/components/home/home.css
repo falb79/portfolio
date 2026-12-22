@@ -61,7 +61,7 @@
   font-size: 20px;
   font-weight: 500;
   color: #d9cfee;
-  margin: 0 0 10px;
+  margin: 0 0 18px;
 }
 
 .hero h1 {
@@ -70,7 +70,7 @@
   line-height: 0.95;
   letter-spacing: -3px;
   color: #ffffff;
-  margin: 0 0 24px;
+  margin: 0 0 32px;
 }
 
 .hero h1 span {
@@ -94,62 +94,158 @@
 }
 
 .hero-description {
-  max-width: 500px;
+  max-width: 600px;
+  text-wrap: balance;
   color: #ece6f7;
-  font-size: 19px;
-  line-height: 1.65;
-  margin: 0 0 34px;
+  font-size: 24px;
+  line-height: 1.45;
+  margin: 0 0 48px;
 }
 
 
 /* =========================
    BUTTONS
+   One white pill with an arrow in a purple circle,
+   then GitHub and LinkedIn as round icon buttons.
 ========================= */
 
 .hero-buttons {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .hero-btn {
   display: inline-flex;
   align-items: center;
-  padding: 14px 24px;
-  border-radius: 8px;
+  gap: 16px;
+  height: 58px;
+  padding-block: 0;
+  padding-inline: 28px 9px;
+  border-radius: 999px;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .primary-btn {
   background: #ffffff;
   color: #3a2263;
-  box-shadow: 0 6px 18px rgba(29, 21, 48, 0.18);
+  box-shadow: 0 8px 24px rgba(29, 21, 48, 0.22);
 }
 
 .primary-btn:hover {
-  transform: translateY(-3px);
-  background: #f4effc;
+  transform: translateY(-2px);
   color: #3a2263;
+  box-shadow: 0 12px 28px rgba(29, 21, 48, 0.3);
+}
+
+.btn-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #4a2a73;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.primary-btn:hover .btn-arrow {
+  transform: translateX(3px);
+  background: #6a3fa0;
+}
+
+/* in Arabic the arrow points left */
+[dir="rtl"] .btn-arrow svg {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .primary-btn:hover .btn-arrow {
+  transform: translateX(-3px);
 }
 
 .hero-icons {
-  display: contents;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .hero-icon {
-  color: #ffffff;
-  font-size: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
   display: inline-flex;
-  opacity: 0.9;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .hero-icon:hover {
   color: #ffffff;
-  opacity: 0.7;
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   VOLUNTEERING PROOF
+   Overlapping round logos of her volunteer teams + hours.
+========================= */
+
+.hero-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 46px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.proof-logos {
+  display: flex;
+}
+
+.proof-logos img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  border: 2px solid #3d2763;
+}
+
+.proof-logos img + img {
+  margin-inline-start: -12px;
+}
+
+.proof-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.proof-text strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.proof-text span {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.hero-proof:hover .proof-text strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 
@@ -202,6 +298,56 @@
 
 
 /* =========================
+   OPENING
+   When the page opens, the logo outlines draw themselves
+   (like a pen), the fill fades in, then the text rises in.
+   About 1.5 seconds in total. Skipped with reduced motion.
+========================= */
+
+.hero-mark-f,
+.hero-mark-l {
+  animation: mark-draw 1s cubic-bezier(0.45, 0, 0.25, 1) 0.1s backwards;
+}
+
+.hero-mark-ghost {
+  animation: mark-fade 0.6s ease-out 0.8s backwards;
+}
+
+.hero-text > * {
+  animation: hero-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.hero-text > :nth-child(1) { animation-delay: 0.5s; }
+.hero-text > :nth-child(2) { animation-delay: 0.6s; }
+.hero-text > :nth-child(3) { animation-delay: 0.72s; }
+.hero-text > :nth-child(4) { animation-delay: 0.84s; }
+.hero-text > :nth-child(5) { animation-delay: 0.96s; }
+
+@keyframes mark-draw {
+  from { stroke-dasharray: 0 1; fill-opacity: 0; }
+  60% { fill-opacity: 0; }
+  to { stroke-dasharray: 1 0; fill-opacity: 1; }
+}
+
+@keyframes mark-fade {
+  from { opacity: 0; }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark-f,
+  .hero-mark-l,
+  .hero-mark-ghost,
+  .hero-text > * {
+    animation: none;
+  }
+}
+
+
+/* =========================
    TABLET + MOBILE
 ========================= */
 
@@ -209,8 +355,8 @@
   /* phone layout: logo on top, text aligned to the side, calm spacing */
   .hero-split {
     grid-template-columns: 1fr;
-    padding: 104px 22px 150px;
-    gap: 22px;
+    padding: 104px 22px 180px;
+    gap: 32px;
     min-height: auto;
   }
 
@@ -223,14 +369,14 @@
 
   .hero-intro {
     font-size: 17px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
   }
 
   .hero h1 {
     font-size: clamp(2.5rem, 11vw, 3.2rem);
     letter-spacing: -1.5px;
     line-height: 1.05;
-    margin-bottom: 16px;
+    margin-bottom: 22px;
   }
 
   .hero h1 span {
@@ -243,19 +389,46 @@
   }
 
   .hero-description {
-    font-size: 16px;
-    line-height: 1.75;
+    font-size: 19px;
+    line-height: 1.6;
     max-width: 360px;
-    margin: 0 0 30px;
+    margin: 0 0 36px;
   }
 
   .hero-buttons {
-    gap: 20px;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .hero-btn {
+    height: 54px;
+    padding-inline: 22px 8px;
+    gap: 12px;
+  }
+
+  .btn-arrow {
+    width: 38px;
+    height: 38px;
   }
 
   .hero-icons {
-    display: flex;
-    gap: 20px;
+    gap: 10px;
+  }
+
+  .hero-icon {
+    width: 54px;
+    height: 54px;
+    font-size: 20px;
+  }
+
+  .hero-proof {
+    margin-top: 34px;
+    gap: 12px;
+  }
+
+  .proof-logos img {
+    width: 38px;
+    height: 38px;
   }
 }
 

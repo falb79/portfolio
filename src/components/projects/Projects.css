@@ -181,14 +181,19 @@
   opacity: 0.65;
 }
 
-/* Only the card that opens "Read more" grows, not its neighbour */
+/* Closed cards in the same row share one height (footer pinned to the bottom).
+   When "Read more" opens a card, its row-neighbour stays at its own height. */
 .projects-grid {
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (min-width: 801px) {
-  /* keep cards in a row the same height while closed */
-  .projects-grid .project-description {
-    min-height: calc(1.7em * 2);
+  .projects-grid > .project-card-expanded:nth-child(odd) + .project-card,
+  .projects-grid > .project-card:nth-child(odd):has(+ .project-card-expanded) {
+    align-self: start;
   }
 }
+
+/* Section intro line was removed: the heading sits right above the content */
+.projects-heading { gap: 0; margin-bottom: 36px; }
+.projects-heading h2 { margin-bottom: 0; }

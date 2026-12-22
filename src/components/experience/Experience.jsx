@@ -3,6 +3,12 @@ import "./Experience.css";
 import aquatLogo from "../../assets/Aquat-logo.png";
 import { useLanguage } from "../../i18n/LanguageContext";
 
+/* "**text**" inside a point = the key phrase, shown in bold */
+const withHighlights = (text) =>
+  text.split("**").map((part, i) =>
+    i % 2 === 1 ? <strong key={i}>{part}</strong> : part
+  );
+
 function Experience() {
   const { t } = useLanguage();
   const e = t.experience;
@@ -18,10 +24,7 @@ function Experience() {
           <h2>
             {e.titleStart} <span>{e.titleHighlight}</span>
           </h2>
-
-          <p>
-            {e.intro}
-          </p>
+          {/* intro line removed on purpose; text kept in content.js (experience.intro) */}
         </div>
 
 
@@ -49,7 +52,7 @@ function Experience() {
 
             <ul className="experience-points">
               {e.points.map((point) => (
-                <li key={point}>{point}</li>
+                <li key={point}>{withHighlights(point)}</li>
               ))}
             </ul>
 

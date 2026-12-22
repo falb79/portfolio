@@ -54,6 +54,7 @@ function Nav() {
           id="nav-links"
         >
           <a href="#home" onClick={closeMenu}>{t.nav.home}</a>
+          <a href="#about" onClick={closeMenu}>{t.nav.about}</a>
           <a href="#projects" onClick={closeMenu}>{t.nav.projects}</a>
           <a href="#skills" onClick={closeMenu}>{t.nav.skills}</a>
           <a href="#experience" onClick={closeMenu}>{t.nav.experience}</a>

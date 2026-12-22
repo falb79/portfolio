@@ -2,7 +2,7 @@ import "./Volunteering.css";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gdgLogo from "../../assets/uj_logo.jpg";
-import riotLogo from "../../assets/riot.png";
+import riotLogo from "../../assets/riot.webp";
 import smailLogo from "../../assets/Smail_logo.png";
 import fakhrLogo from "../../assets/fakhr.jpg";
 import shatibiLogo from "../../assets/shatibi.jpg";
@@ -131,10 +131,7 @@ function Volunteering() {
             <h2>
               {v.titleStart} <span>{v.titleHighlight}</span>
             </h2>
-
-            <p>
-              {v.intro}
-            </p>
+            {/* intro line removed on purpose; text kept in content.js (volunteering.intro) */}
           </div>
 
           {stops.length > 1 && (

@@ -61,3 +61,7 @@
   .skills-pills { gap: 8px; }
   .skills-pills li { font-size: 13px; padding: 5px 12px 5px 10px; }
 }
+
+/* Section intro line was removed: the heading sits right above the content */
+.skills-heading { margin-bottom: 36px; }
+.skills-heading h2 { margin-bottom: 0; }

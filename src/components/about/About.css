@@ -1,0 +1,219 @@
+/* =========================
+   ABOUT
+   A wide card (open to work, city, her paragraph)
+   next to a narrower "Focus" card with her three areas.
+========================= */
+
+.about-section {
+  background: #ffffff;
+  color: #17172b;
+  padding: 50px max(7%, calc(50% - 625px)) 40px;
+}
+
+.about-container {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.about-heading {
+  margin-bottom: 28px;
+}
+
+.about-heading h2 {
+  margin: 10px 0 0;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  color: #17172b;
+}
+
+.about-heading h2 span {
+  color: #6a3fa0;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* same card feel as the project cards, with their purple hover */
+.about-card {
+  background: #ffffff;
+  border: 1px solid #e6def3;
+  border-radius: 22px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-3px);
+  border-color: #d3c4ee;
+  box-shadow:
+    0 2px 4px rgba(106, 63, 160, 0.04),
+    0 8px 16px rgba(106, 63, 160, 0.06),
+    0 18px 36px rgba(106, 63, 160, 0.08),
+    0 30px 60px -10px rgba(106, 63, 160, 0.10);
+}
+
+.about-main {
+  padding: 34px 40px 38px;
+  box-shadow: 0 10px 30px rgba(106, 63, 160, 0.08);
+}
+
+.about-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #f2edf9;
+  border: 1px solid #e0d4f3;
+  color: #4a2a73;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.about-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #7a7490;
+  font-size: 14px;
+}
+
+.about-lead {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  line-height: 1.75;
+  color: #2a2638;
+}
+
+.about-lead strong {
+  color: #6a3fa0;
+  font-weight: 600;
+}
+
+/* focus card */
+.about-focus {
+  padding: 30px 26px;
+  background: #faf8fd;
+}
+
+.about-focus-title {
+  display: block;
+  color: #6a3fa0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+[dir="rtl"] .about-focus-title {
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+.about-focus ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.about-focus li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #ece5f6;
+}
+
+.focus-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2edf9;
+  color: #6a3fa0;
+  font-size: 16px;
+}
+
+.focus-name {
+  font-weight: 600;
+  color: #1d1530;
+  font-size: 15px;
+}
+
+.focus-note {
+  margin-inline-start: auto;
+  color: #6a3fa0;
+  font-size: 13px;
+  text-align: end;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+  .about-section {
+    padding: 40px 20px 30px;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-main {
+    padding: 26px 22px 28px;
+  }
+
+  .about-focus {
+    padding: 24px 18px;
+  }
+
+  .about-focus li {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .focus-name,
+  .focus-note {
+    white-space: nowrap;
+  }
+
+  .focus-name {
+    font-size: 14px;
+  }
+
+  .focus-note {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-card {
+    transition: none;
+  }
+
+  .about-card:hover {
+    transform: none;
+  }
+}

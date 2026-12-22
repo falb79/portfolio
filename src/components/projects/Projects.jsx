@@ -4,42 +4,73 @@ import "./Projects.css";
 import ProjectCard from "./ProjectCard";
 import { useLanguage } from "../../i18n/LanguageContext";
 
-import fakeRevealImage from "../../assets/Fakereveal.png";
-import UJRide from "../../assets/UJRide.png";
-import Thabbet from "../../assets/Thabbet.png";
-import Waves from "../../assets/Wavess.png";
-import UJEvents from "../../assets/UJEvents.png";
+import fakeRevealImage from "../../assets/Fakereveal.webp";
+import UJRide from "../../assets/UJRide.webp";
+import Thabbet from "../../assets/Thabbet.webp";
+import Waves from "../../assets/waves.webp";
+import UJEvents from "../../assets/ujevents-app.jpg";
+import minerxSite from "../../assets/minerx-site.jpg";
+import clubSite from "../../assets/club-site.jpg";
+import taqeemShot from "../../assets/taqeem-shot.jpg";
+import bikNahya from "../../assets/biknahya.jpg";
 import smailSite from "../../assets/smail-site.jpg";
 
 // Text for every project (title, overview, "what I did") is in src/i18n/content.js,
-// matched by id. Links: "view" = demo / prototype / poster / presentation, "code" = GitHub.
+// matched by id.
+// frame: "browser" | "window" | "phone" shows the screenshot inside a simple frame.
+// Links: "view" = demo / prototype / poster / presentation, "code" = GitHub.
 const projects = [
   {
-    id: 7,
-    categories: ["data"],
-    technologies: ["Remote Sensing", "Explainable AI", "Satellite Imagery"],
-    image: null,
-    cover: "MinerX",
-    award: true,
+    id: 1,
+    categories: ["ai", "web"],
+    technologies: ["Python", "PyTorch", "Deep Learning"],
+    image: fakeRevealImage,
+    frame: "browser",
     links: {
-      view: "https://minerx-geo-ai-55772-48606.lovable.app/",
+      view: "https://canva.link/l1vpjdvqvrp0a3h",
+      code: "https://github.com/falb79/Fake-Reveal/tree/Phase2",
     },
   },
   {
-    id: 1,
-    categories: ["dev", "data"],
-    technologies: ["Python", "Flask", "Machine Learning"],
-    image: fakeRevealImage,
+    id: 8,
+    categories: ["web"],
+    technologies: ["HTML", "CSS", "JavaScript"],
+    image: smailSite,
+    frame: "browser",
+    imagePosition: "left top",
     links: {
-      view: "https://canva.link/l1vpjdvqvrp0a3h",
-      code: "https://github.com/falb79/Fake-Reveal",
+      view: "https://smail.org.sa/",
+      code: "https://github.com/Saudi-Medical-AI-Lab/smail",
+    },
+  },
+  {
+    id: 9,
+    categories: ["apps"],
+    technologies: ["Flutter", "Dart", "CustomPainter"],
+    image: bikNahya,
+    cover: "بك نحيا",
+    coverStyle: "sunrise",
+    links: {
+      code: "https://github.com/falb79/bik_nahya",
+    },
+  },
+  {
+    id: 7,
+    categories: ["ai"],
+    technologies: ["Remote Sensing", "Explainable AI", "Satellite Imagery"],
+    image: minerxSite,
+    frame: "browser",
+    cover: "MinerX",
+    award: true,
+    links: {
     },
   },
   {
     id: 11,
-    categories: ["dev", "data"],
+    categories: ["ai"],
     technologies: ["JavaScript", "Node.js", "Gemini API"],
-    image: null,
+    image: taqeemShot,
+    frame: "browser",
     cover: "تقييم",
     coverStyle: "taqeem",
     links: {
@@ -47,64 +78,29 @@ const projects = [
     },
   },
   {
-    id: 8,
-    categories: ["dev"],
-    technologies: ["HTML", "CSS", "JavaScript"],
-    image: smailSite,
-    links: {
-      view: "https://smail.org.sa/",
-    },
-  },
-  {
     id: 10,
-    categories: ["dev"],
+    categories: ["web"],
     technologies: ["JavaScript", "Supabase", "HTML/CSS"],
-    image: null,
+    // Screenshot with the club's name, logo and photos removed
+    image: clubSite,
+    frame: "browser",
     cover: "FIT",
     coverStyle: "fitness",
     links: {},
   },
   {
-    id: 9,
-    categories: ["dev"],
-    technologies: ["Flutter", "Dart", "CustomPainter"],
-    image: null,
-    cover: "بك نحيا",
-    coverStyle: "sunrise",
-    links: {},
-  },
-  {
-    id: 4,
-    categories: ["dev"],
-    technologies: ["JavaScript", "Node.js", "MySQL"],
-    image: Waves,
-    links: {
-      view: "https://canva.link/l7pwhsxqwx01qrp",
-      code: "https://github.com/falb79/WavesWebsite",
-    },
-  },
-  {
-    id: 6,
-    categories: ["dev"],
-    technologies: ["Java", "MySQL"],
-    image: UJEvents,
-    links: {
-      view: "https://canva.link/agvqner31aub3ui",
-      code: "https://github.com/LUJxAIN/oop2_project",
-    },
-  },
-  {
     id: 2,
-    categories: ["design"],
+    categories: ["apps"],
     technologies: ["Figma", "UI/UX", "Prototyping"],
     image: UJRide,
+    badgeLow: true, // keeps the badge off the UJRide logo on small English screens
     links: {
-      view: "https://canva.link/y4rtw98g64w2stl",
+      view: "https://www.figma.com/proto/HaIG5GFONPft4U7rJs7HQz/UJRide?scaling=scale-down&content-scaling=fixed&page-id=0%3A1&node-id=216-822&starting-point-node-id=216%3A822&show-proto-sidebar=0",
     },
   },
   {
     id: 5,
-    categories: ["design"],
+    categories: ["apps"],
     technologies: ["Figma", "UI/UX", "Gamification"],
     image: Thabbet,
     links: {
@@ -112,16 +108,42 @@ const projects = [
     },
   },
   {
+    id: 4,
+    categories: ["web"],
+    technologies: ["JavaScript", "Node.js", "MySQL"],
+    image: Waves,
+    frame: "browser",
+    links: {
+      view: "https://canva.link/l7pwhsxqwx01qrp",
+      code: "https://github.com/falb79/WavesWebsite",
+    },
+  },
+  {
+    id: 6,
+    categories: ["apps"],
+    technologies: ["Java", "Java Swing", "MySQL"],
+    image: UJEvents,
+    frame: "window",
+    imagePosition: "center",
+    links: {
+      view: "https://canva.link/agvqner31aub3ui",
+    },
+  },
+  {
     id: 3,
-    categories: ["data"],
+    categories: ["ai"],
     technologies: ["Python", "NLP", "Data Analysis"],
+    // Hidden for now. Change to false (or delete this line) to show it again.
+    hidden: true,
     image: null,
     cover: "NLP",
     links: {},
   },
 ];
 
-const categories = ["all", "dev", "data", "design"];
+const visibleProjects = projects.filter((project) => !project.hidden);
+
+const categories = ["all", "web", "apps", "ai"];
 
 function Projects() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -131,8 +153,8 @@ function Projects() {
 
   const filteredProjects =
     activeCategory === "all"
-      ? projects
-      : projects.filter((project) => project.categories.includes(activeCategory));
+      ? visibleProjects
+      : visibleProjects.filter((project) => project.categories.includes(activeCategory));
 
   return (
     <section className="projects-section" id="projects" ref={sectionRef}>
@@ -146,8 +168,7 @@ function Projects() {
               {t.projects.titleStart} <span>{t.projects.titleHighlight}</span>
             </h2>
           </div>
-
-          <p>{t.projects.intro}</p>
+          {/* intro line removed on purpose; text kept in content.js (projects.intro) */}
         </div>
 
         <div className="project-filters">
@@ -164,8 +185,8 @@ function Projects() {
               <bdi>{t.projects.categories[category]}</bdi>
               <span className="filter-count">
                 {category === "all"
-                  ? projects.length
-                  : projects.filter((p) => p.categories.includes(category)).length}
+                  ? visibleProjects.length
+                  : visibleProjects.filter((p) => p.categories.includes(category)).length}
               </span>
             </button>
           ))}

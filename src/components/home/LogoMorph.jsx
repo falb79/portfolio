@@ -93,7 +93,7 @@ const clamp = (x) => Math.min(1, Math.max(0, x))
 
 // Timeline in seconds: hold logo, turn, reshape, hold brackets, then all the way back
 const HOLD_A = 2.2
-const TURN = 1.5
+const TURN = 1.0
 const MORPH = 1.5
 const HOLD_B = 1.8
 const LAP = 0.35
@@ -217,8 +217,8 @@ function LogoMorph() {
           <path ref={g1Ref} />
           <path ref={g2Ref} />
         </g>
-        <path ref={fRef} className="hero-mark-f" />
-        <path ref={lRef} className="hero-mark-l" />
+        <path ref={fRef} className="hero-mark-f" pathLength="1" />
+        <path ref={lRef} className="hero-mark-l" pathLength="1" />
       </svg>
     </div>
   )

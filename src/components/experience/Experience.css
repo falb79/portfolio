@@ -66,11 +66,30 @@
 
   overflow: hidden;
 
-  transition: box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.experience-card:hover {
-  box-shadow: 0 20px 50px rgba(106, 63, 160, 0.08);
+/* Hover: same soft purple glow and slight lift as the project and volunteer cards */
+.experience-card:hover,
+.experience-card:focus-within {
+  transform: translateY(-4px);
+  border-color: #dccdf0;
+  box-shadow:
+    0 2px 4px rgba(106, 63, 160, 0.04),
+    0 8px 16px rgba(106, 63, 160, 0.06),
+    0 18px 36px rgba(106, 63, 160, 0.08),
+    0 30px 60px -10px rgba(106, 63, 160, 0.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-card {
+    transition: none;
+  }
+
+  .experience-card:hover,
+  .experience-card:focus-within {
+    transform: none;
+  }
 }
 
 
@@ -98,8 +117,8 @@
 /* Company Logo */
 
 .company-logo {
-  width: 58px;
-  height: 58px;
+  width: 84px;
+  height: 84px;
 
   display: flex;
   align-items: center;
@@ -109,9 +128,10 @@
 
   border: 1px solid #eeeeF3;
 
-  border-radius: 12px;
+  border-radius: 16px;
 
-  padding: 9px;
+  /* the logo is wide, so keep the padding small and let it fill the box */
+  padding: 7px;
 }
 
 .company-logo img {
@@ -191,6 +211,11 @@
 
 .experience-points li + li {
   margin-top: 8px;
+}
+
+.experience-points strong {
+  color: #2b2b36;
+  font-weight: 600;
 }
 
 .experience-points li::marker {
@@ -345,4 +370,14 @@
     font-size: 26px;
   }
 
+  .company-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+  }
+
 }
+
+/* Section intro line was removed: the heading sits right above the content */
+.experience-heading { margin-bottom: 36px; }
+.experience-heading h2 { margin-bottom: 0; }
