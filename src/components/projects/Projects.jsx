@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import "./Projects.css";
 
 import ProjectCard from "./ProjectCard";
@@ -211,10 +212,19 @@ function Projects() {
               className="projects-more-btn"
               aria-expanded={showAll}
               onClick={() => {
-                if (showAll) {
-                  sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                if (!showAll) {
+                  setShowAll(true);
+                  return;
                 }
-                setShowAll(!showAll);
+                // Close the extra cards first, then go back to the section.
+                // Phones lose a smooth scroll when the page gets shorter under
+                // it, so they jump straight there.
+                flushSync(() => setShowAll(false));
+                const phone = window.matchMedia("(max-width: 900px)").matches;
+                sectionRef.current?.scrollIntoView({
+                  behavior: phone ? "instant" : "smooth",
+                  block: "start",
+                });
               }}
             >
               {showAll ? t.projects.showLess : t.projects.showMore}

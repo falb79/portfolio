@@ -167,7 +167,7 @@ function Volunteering() {
               <div className="volunteer-card-top">
                 <div className="volunteer-logo">
                   {item.logo ? (
-                    <img src={item.logo} alt={`${item.organization} logo`} />
+                    <img src={item.logo} alt={`${item.organization} logo`} loading="lazy" decoding="async" />
                   ) : (
                     <span className="volunteer-initials">{item.initials}</span>
                   )}

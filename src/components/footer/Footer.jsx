@@ -24,7 +24,7 @@ function Footer() {
 
         <div className="footer-links">
           <a
-            href="https://www.linkedin.com/in/fatima-lajam-229352218"
+            href="https://www.linkedin.com/in/fatima-lajam"
             target="_blank"
             rel="noreferrer"
           >

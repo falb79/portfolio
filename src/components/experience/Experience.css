@@ -224,6 +224,78 @@
 
 
 /* =========================
+   SHOW DETAILS
+   Everything after the first point slides open with the arrow.
+========================= */
+
+.experience-card {
+  scroll-margin-top: 24px;
+}
+
+.experience-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, opacity 0.3s ease, visibility 0.35s;
+}
+
+.experience-more.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.experience-more-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.experience-more .experience-points {
+  padding-top: 8px;
+}
+
+/* keeps the pills' soft shadow from being cut off */
+.experience-more .experience-tags {
+  padding-bottom: 4px;
+}
+
+.experience-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: #6a3fa0;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.experience-toggle:hover {
+  color: #4a2a73;
+}
+
+.experience-toggle svg {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.experience-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-more,
+  .experience-toggle svg {
+    transition: none;
+  }
+}
+
+
+/* =========================
    DETAILS
 ========================= */
 

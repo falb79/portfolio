@@ -1,4 +1,5 @@
-import { FiAward, FiMapPin, FiCode, FiCpu, FiTool } from 'react-icons/fi'
+import { useEffect, useRef, useState } from 'react'
+import { FiAward, FiMapPin, FiCode, FiCpu, FiServer } from 'react-icons/fi'
 import { useLanguage } from '../../i18n/LanguageContext'
 import './About.css'
 
@@ -6,14 +7,27 @@ import './About.css'
    ABOUT
    A wide card (open to work, city, her paragraph) next to a
    narrower "Focus" card with her three areas.
+   The focus icons light up and move one after the other (About.css),
+   only while the card is on screen.
    Text lives in i18n/content.js (about).
 ========================= */
 
-const focusIcons = [FiCode, FiCpu, FiTool]
+const focusIcons = [FiCode, FiCpu, FiServer]
 
 function About() {
   const { t } = useLanguage()
   const a = t.about
+  const focusRef = useRef(null)
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.3 }
+    )
+    observer.observe(focusRef.current)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section className="about-section" id="about">
@@ -43,16 +57,18 @@ function About() {
             </p>
           </article>
 
-          <aside className="about-card about-focus">
+          <aside className={`about-card about-focus ${inView ? 'playing' : ''}`} ref={focusRef}>
             <span className="about-focus-title">{a.focusTitle}</span>
             <ul>
               {a.focus.map((item, i) => {
                 const Icon = focusIcons[i]
                 return (
-                  <li key={item.name}>
+                  <li key={i} style={{ '--turn': `${i}s` }}>
                     <span className="focus-icon" aria-hidden="true"><Icon /></span>
-                    <span className="focus-name">{item.name}</span>
-                    <span className="focus-note">{item.note}</span>
+                    <span className="focus-text">
+                      <span className="focus-name">{item.name}</span>
+                      <span className="focus-note">{item.note}</span>
+                    </span>
                   </li>
                 )
               })}

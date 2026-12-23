@@ -300,8 +300,8 @@
 /* =========================
    OPENING
    When the page opens, the logo outlines draw themselves
-   (like a pen), the fill fades in, then the text rises in.
-   About 1.5 seconds in total. Skipped with reduced motion.
+   (like a pen) while the text rises in next to it, so the name
+   shows right away. About 1 second in total. Skipped with reduced motion.
 ========================= */
 
 .hero-mark-f,
@@ -317,11 +317,11 @@
   animation: hero-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
-.hero-text > :nth-child(1) { animation-delay: 0.5s; }
-.hero-text > :nth-child(2) { animation-delay: 0.6s; }
-.hero-text > :nth-child(3) { animation-delay: 0.72s; }
-.hero-text > :nth-child(4) { animation-delay: 0.84s; }
-.hero-text > :nth-child(5) { animation-delay: 0.96s; }
+.hero-text > :nth-child(1) { animation-delay: 0s; }
+.hero-text > :nth-child(2) { animation-delay: 0s; }
+.hero-text > :nth-child(3) { animation-delay: 0.12s; }
+.hero-text > :nth-child(4) { animation-delay: 0.22s; }
+.hero-text > :nth-child(5) { animation-delay: 0.32s; }
 
 @keyframes mark-draw {
   from { stroke-dasharray: 0 1; fill-opacity: 0; }
@@ -433,6 +433,17 @@
 }
 
 @media (max-width: 360px) {
+  .hero-btn {
+    white-space: nowrap;
+    padding-inline: 18px 7px;
+    gap: 10px;
+  }
+
+  .hero-icon {
+    width: 46px;
+    height: 46px;
+  }
+
   .hero h1 {
     font-size: 2.3rem;
   }

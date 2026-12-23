@@ -1,3 +1,5 @@
+import { useRef, useState } from "react";
+import { FiChevronDown } from "react-icons/fi";
 import "./Experience.css";
 
 import aquatLogo from "../../assets/Aquat-logo.png";
@@ -12,6 +14,21 @@ const withHighlights = (text) =>
 function Experience() {
   const { t } = useLanguage();
   const e = t.experience;
+  const [open, setOpen] = useState(false);
+  const cardRef = useRef(null);
+
+  // The first point is always visible; the rest opens with the arrow
+  const [firstPoint, ...otherPoints] = e.points;
+
+  const toggle = () => {
+    // Closing from the bottom of a long card: go back to its top first,
+    // so the visitor is not left further down the page
+    if (open && cardRef.current.getBoundingClientRect().top < 0) {
+      const phone = window.matchMedia("(max-width: 900px)").matches;
+      cardRef.current.scrollIntoView({ behavior: phone ? "instant" : "smooth", block: "start" });
+    }
+    setOpen(!open);
+  };
 
   return (
     <section className="experience-section" id="experience">
@@ -29,7 +46,7 @@ function Experience() {
 
 
         {/* Experience Card */}
-        <div className="experience-card">
+        <div className="experience-card" ref={cardRef}>
 
           <div className="experience-main">
 
@@ -38,6 +55,8 @@ function Experience() {
                 <img
                   src={aquatLogo}
                   alt="Aquat Food Industries"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -51,22 +70,45 @@ function Experience() {
             <h4>{e.company}</h4>
 
             <ul className="experience-points">
-              {e.points.map((point) => (
-                <li key={point}>{withHighlights(point)}</li>
-              ))}
+              <li>{withHighlights(firstPoint)}</li>
             </ul>
 
-            <div className="experience-skills">
-              <span className="experience-label">
-                {e.skillsLabel}
-              </span>
+            <div
+              className={`experience-more ${open ? "open" : ""}`}
+              id="experience-more"
+              aria-hidden={!open}
+            >
+              <div className="experience-more-inner">
+                <ul className="experience-points">
+                  {otherPoints.map((point) => (
+                    <li key={point}>{withHighlights(point)}</li>
+                  ))}
+                </ul>
 
-              <div className="experience-tags">
-                {e.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
+                <div className="experience-skills">
+                  <span className="experience-label">
+                    {e.skillsLabel}
+                  </span>
+
+                  <div className="experience-tags">
+                    {e.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
+
+            <button
+              type="button"
+              className="experience-toggle"
+              aria-expanded={open}
+              aria-controls="experience-more"
+              onClick={toggle}
+            >
+              {open ? e.showLess : e.showMore}
+              <FiChevronDown aria-hidden="true" />
+            </button>
 
           </div>
 

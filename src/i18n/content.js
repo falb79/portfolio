@@ -5,7 +5,9 @@
 export const content = {
   en: {
     meta: {
-      title: "Fatima Lajam Portfolio",
+      title: "Fatima Lajam | Software Developer & IT Support",
+      description:
+        "Fatima Lajam, Computer Science graduate in Jeddah. Software developer and IT support: projects, skills, experience and volunteering.",
     },
 
     nav: {
@@ -30,7 +32,7 @@ export const content = {
       title: "Software Developer & IT Support",
       degree: "Computer Science graduate, University of Jeddah",
       description:
-        "I turn ideas into software that makes a real difference.",
+        "I turn ideas into digital solutions that make a real difference.",
       workButton: "View my work",
       contactButton: "Contact me",
       volunteerHours: "400+ volunteer hours",
@@ -49,17 +51,17 @@ export const content = {
       location: "Jeddah, Saudi Arabia",
       focusTitle: "FOCUS",
       focus: [
-        { name: "Web Development", note: "Frontend & UI" },
-        { name: "AI", note: "Applied" },
-        { name: "IT Support", note: "Hands-on" },
+        { name: "Web Development", note: "Interactive digital experiences" },
+        { name: "AI & Data", note: "Intelligent, data-driven systems" },
+        { name: "Enterprise IT Support", note: "Secure systems and access" },
       ],
       // parts in "highlight" are shown in purple
       text: [
-        "Computer Science graduate from the University of Jeddah. I build ",
-        { highlight: "web apps and digital tools" },
-        " that are simple and effective, with hands-on experience in ",
-        { highlight: "IT support" },
-        " and setting up devices and systems.",
+        "Computer Science graduate from the University of Jeddah, working where ",
+        { highlight: "software, AI, and enterprise IT" },
+        " meet. I build ",
+        { highlight: "modern web platforms and smart AI tools" },
+        ", backed by hands-on experience with the systems that keep a workplace running.",
       ],
     },
 
@@ -244,6 +246,8 @@ export const content = {
       role: "IT Trainee",
       company: "Aquat Food Industries",
       skillsLabel: "SKILLS USED",
+      showMore: "Show details",
+      showLess: "Show less",
       points: [
         "Set up **10 PCs** end to end (Windows installation, domain join, software, and user accounts) and supported employees with software and hardware issues, on site and remotely.",
         "Enabled **multi-factor authentication for VPN access** on employee laptops, and assisted with migrating on-premises users to Microsoft Azure.",
@@ -355,7 +359,9 @@ export const content = {
 
   ar: {
     meta: {
-      title: "فاطمة لعجم | معرض الأعمال",
+      title: "فاطمة لعجم | مطوّرة برمجيات ودعم تقني",
+      description:
+        "فاطمة لعجم، خرّيجة علوم حاسب في جدة، مطوّرة برمجيات ودعم تقني. استعرض المشاريع والمهارات والخبرة والتطوع.",
     },
 
     nav: {
@@ -399,16 +405,16 @@ export const content = {
       location: "جدة، المملكة العربية السعودية",
       focusTitle: "مجالاتي",
       focus: [
-        { name: "تطوير الويب", note: "الواجهات وتجربة المستخدم" },
-        { name: "الذكاء الاصطناعي", note: "تطبيقي" },
-        { name: "الدعم التقني", note: "خبرة ميدانية" },
+        { name: "تطوير الويب", note: "تجارب رقمية تفاعلية" },
+        { name: "الذكاء الاصطناعي والبيانات", note: "أنظمة ذكية مبنية على البيانات" },
+        { name: "الدعم التقني للمؤسسات", note: "الأنظمة والوصول الآمن والمستخدمون" },
       ],
       text: [
-        "خرّيجة علوم حاسب من جامعة جدة. أطوّر ",
-        { highlight: "تطبيقات ويب وأدوات رقمية" },
-        " تجمع بين البساطة والفعالية، ولديّ خبرة ميدانية في ",
-        { highlight: "الدعم التقني" },
-        " وإعداد الأجهزة والأنظمة.",
+        "خرّيجة علوم حاسب من جامعة جدة، أعمل حيث تلتقي ",
+        { highlight: "البرمجيات والذكاء الاصطناعي وأنظمة المؤسسات" },
+        ". أبني ",
+        { highlight: "منصات ويب حديثة وأدوات مدعومة بالذكاء الاصطناعي" },
+        "، تسندها خبرة ميدانية في تشغيل الأنظمة التقنية ودعم مستخدميها.",
       ],
     },
 
@@ -592,6 +598,8 @@ export const content = {
       role: "متدربة تقنية معلومات",
       company: "أقوات للصناعات الغذائية",
       skillsLabel: "المهارات المستخدمة",
+      showMore: "عرض التفاصيل",
+      showLess: "عرض أقل",
       points: [
         "جهّزت **10 أجهزة كمبيوتر** بالكامل (تثبيت Windows، والربط بالدومين، والبرامج، وحسابات المستخدمين)، وقدّمت الدعم الفني للموظفين في مشاكل البرامج والأجهزة حضوريًا وعن بُعد.",
         "فعّلت **التحقق متعدد العوامل (MFA) للاتصال عبر VPN** على الأجهزة المحمولة للموظفين، وشاركت في نقل حسابات المستخدمين من الخوادم المحلية إلى Microsoft Azure.",

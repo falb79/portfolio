@@ -92,11 +92,13 @@ function ProjectCard({ project }) {
               src={project.image}
               alt={project.title}
               className="project-image"
+              loading="lazy"
+              decoding="async"
               style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
             />
           </div>
         ) : project.image ? (
-          <img src={project.image} alt={project.title} className="project-image" />
+          <img src={project.image} alt={project.title} className="project-image" loading="lazy" decoding="async" />
         ) : (
           <div
             className={`project-cover ${project.award ? "project-cover-dark" : ""} ${

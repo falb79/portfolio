@@ -141,16 +141,47 @@
 }
 
 .focus-icon {
-  width: 34px;
-  height: 34px;
+  position: relative;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: #f2edf9;
   color: #6a3fa0;
-  font-size: 16px;
+  font-size: 19px;
+}
+
+/* purple fill and the ring around it, both hidden until the icon's turn */
+.focus-icon::before,
+.focus-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+}
+
+.focus-icon::before {
+  background: linear-gradient(135deg, #8a5fd0, #5c3f90);
+}
+
+.focus-icon::after {
+  border: 1.5px solid #8a5fd0;
+}
+
+.focus-icon svg {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+.focus-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 
 .focus-name {
@@ -160,10 +191,102 @@
 }
 
 .focus-note {
-  margin-inline-start: auto;
   color: #6a3fa0;
   font-size: 13px;
-  text-align: end;
+}
+
+
+/* =========================
+   FOCUS ICONS, ONE AFTER THE OTHER
+   A 3s loop with a 1s turn for each row (--turn).
+   In its turn the icon fills with purple and its parts move:
+   the brackets open, the chip sends signals, the server lights blink.
+========================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-focus li { animation: focus-row 3s var(--turn) infinite backwards; }
+  .focus-icon::before { animation: focus-fill 3s var(--turn) infinite; }
+  .focus-icon::after { animation: focus-ring 3s var(--turn) infinite; }
+  .focus-icon svg { animation: focus-color 3s var(--turn) infinite; }
+
+  /* brackets */
+  .about-focus li:nth-child(1) svg > :nth-child(1) { animation: focus-open-right 3s var(--turn) infinite; }
+  .about-focus li:nth-child(1) svg > :nth-child(2) { animation: focus-open-left 3s var(--turn) infinite; }
+
+  /* chip: the core pulses, then the pins send signals */
+  .about-focus li:nth-child(2) svg > :nth-child(2) {
+    transform-origin: 12px 12px;
+    animation: focus-core 3s var(--turn) infinite;
+  }
+  .about-focus li:nth-child(2) svg > line {
+    stroke-dasharray: 3;
+    animation: focus-signal 3s var(--turn) infinite;
+  }
+
+  /* server lights */
+  .about-focus li:nth-child(3) svg > line { animation: focus-blink 3s var(--turn) infinite; }
+  .about-focus li:nth-child(3) svg > line:last-child { animation-name: focus-blink-late; }
+
+  /* stands still while off screen or under the mouse */
+  .about-focus:not(.playing) *,
+  .about-focus:not(.playing) *::before,
+  .about-focus:not(.playing) *::after,
+  .about-focus:hover *,
+  .about-focus:hover *::before,
+  .about-focus:hover *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes focus-row {
+  0%, 36%, 100% { border-color: #ece5f6; box-shadow: none; }
+  6%, 29% { border-color: #c9b5ea; box-shadow: 0 6px 18px rgba(106, 63, 160, 0.12); }
+}
+
+@keyframes focus-fill {
+  0%, 36%, 100% { opacity: 0; }
+  6%, 29% { opacity: 1; }
+}
+
+@keyframes focus-color {
+  0%, 36%, 100% { color: #6a3fa0; }
+  6%, 29% { color: #ffffff; }
+}
+
+@keyframes focus-ring {
+  0%, 5% { opacity: 0; transform: scale(1); }
+  7% { opacity: 0.7; }
+  22%, 100% { opacity: 0; transform: scale(1.45); }
+}
+
+@keyframes focus-open-right {
+  0%, 6%, 18%, 30%, 100% { transform: translateX(0); }
+  12%, 24% { transform: translateX(3px); }
+}
+
+@keyframes focus-open-left {
+  0%, 6%, 18%, 30%, 100% { transform: translateX(0); }
+  12%, 24% { transform: translateX(-3px); }
+}
+
+@keyframes focus-core {
+  0%, 6%, 18%, 30%, 100% { transform: scale(1); }
+  12%, 24% { transform: scale(0.55); }
+}
+
+@keyframes focus-signal {
+  0%, 6% { stroke-dashoffset: 0; }
+  30%, 100% { stroke-dashoffset: -18; }
+}
+
+@keyframes focus-blink {
+  0%, 6%, 16%, 26%, 100% { opacity: 1; }
+  11%, 21% { opacity: 0; }
+}
+
+@keyframes focus-blink-late {
+  0%, 11%, 21%, 31%, 100% { opacity: 1; }
+  16%, 26% { opacity: 0; }
 }
 
 
@@ -192,19 +315,6 @@
   .about-focus li {
     padding: 12px 14px;
     gap: 10px;
-  }
-
-  .focus-name,
-  .focus-note {
-    white-space: nowrap;
-  }
-
-  .focus-name {
-    font-size: 14px;
-  }
-
-  .focus-note {
-    font-size: 12px;
   }
 }
 

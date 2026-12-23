@@ -26,10 +26,10 @@ function Contact() {
       icon: "linkedin",
       key: "linkedin",
       title: "LinkedIn",
-      value: "linkedin.com/in/fatima-lajam-229352218",
+      value: "linkedin.com/in/fatima-lajam",
       ltr: true,
       external: true,
-      href: "https://www.linkedin.com/in/fatima-lajam-229352218",
+      href: "https://www.linkedin.com/in/fatima-lajam",
     },
     {
       icon: "github",

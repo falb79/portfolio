@@ -36,7 +36,7 @@ function Home() {
             </a>
             <span className="hero-icons">
               <a href="https://github.com/falb79" className="hero-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
-              <a href="https://www.linkedin.com/in/fatima-lajam-229352218" className="hero-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+              <a href="https://www.linkedin.com/in/fatima-lajam" className="hero-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
             </span>
           </div>
 
